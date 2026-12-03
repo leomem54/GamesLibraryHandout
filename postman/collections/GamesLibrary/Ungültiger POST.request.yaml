@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/api/games"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"\",\r
+
+    \  \"releaseDate\": \"2999-01-01\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status 400\", () => {\r
+
+      \    pm.response.to.have.status(400);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Fehlermeldung enthält title\", () => {\r
+
+      \    pm.expect(pm.response.text().toLowerCase()).to.include(\"title\");\r
+
+      });\r\n"
+    language: text/javascript
+examples: .resources/Ungültiger POST.resources/examples
+order: 5000

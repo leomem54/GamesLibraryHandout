@@ -1,0 +1,180 @@
+{
+  "info": {
+    "_postman_id": "d249b7ae-d592-4b52-873e-1e6a7809438d",
+    "name": "GamesLibrary",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60676297",
+    "_collection_link": "https://go.postman.co/collection/60676297-d249b7ae-d592-4b52-873e-1e6a7809438d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Liste aller Spiele",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "\r\npm.test(\"Status 200\", () => {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Antwort ist eine nicht leere Liste\", () => {\r\n    const json = pm.response.json();\r\n    pm.expect(json).to.be.an(\"array\").that.is.not.empty;\r\n});\r\n\r\npm.test(\"Antwortzeit unter 500 ms\", () => {\r\n    pm.expect(pm.response.responseTime).to.be.below(500);\r\n});\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/games",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "games"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Suche mit Treffer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Genau ein Spiel gefunden\", () => {\r\n    const json = pm.response.json();\r\n    pm.expect(json).to.be.an(\"array\").with.lengthOf(1);\r\n});\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/games/search?title=witcher 3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "games",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "title",
+              "value": "witcher 3"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Suche ohne Treffer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Keine Spiele gefunden\", () => {\r\n    const json = pm.response.json();\r\n    pm.expect(json).to.be.an(\"array\").that.is.empty;\r\n});\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/games/search?title=sodijiwsdk",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "games",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "title",
+              "value": "sodijiwsdk"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Unbekannte ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Unbekannte ID gibt Status 404\", () => {\r\n    pm.response.to.have.status(404);\r\n});\r\n\r\npm.test(\"Antwort enthält einen Fehlerstatus\", () => {\r\n    const json = pm.response.json();\r\n    pm.expect(json.status).to.eql(404);\r\n});\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/games/999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "games",
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ungültiger POST",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", () => {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Fehlermeldung enthält title\", () => {\r\n    pm.expect(pm.response.text().toLowerCase()).to.include(\"title\");\r\n});\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"\",\r\n  \"releaseDate\": \"2999-01-01\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/games",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "games"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

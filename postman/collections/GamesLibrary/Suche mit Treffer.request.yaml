@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/games/search?title=witcher 3"
+method: GET
+queryParams:
+  title: witcher 3
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status 200\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Genau ein Spiel gefunden\", () => {\r
+
+      \    const json = pm.response.json();\r
+
+      \    pm.expect(json).to.be.an(\"array\").with.lengthOf(1);\r
+
+      });\r\n"
+    language: text/javascript
+order: 2000

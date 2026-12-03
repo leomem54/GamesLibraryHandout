@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}/api/games"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "\r
+
+      pm.test(\"Status 200\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Antwort ist eine nicht leere Liste\", () => {\r
+
+      \    const json = pm.response.json();\r
+
+      \    pm.expect(json).to.be.an(\"array\").that.is.not.empty;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Antwortzeit unter 500 ms\", () => {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(500);\r
+
+      });\r\n"
+    language: text/javascript
+order: 1000

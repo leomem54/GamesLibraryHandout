@@ -41,6 +41,7 @@ jobs:
 
   frontend-build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -76,6 +77,14 @@ jobs:
   frontend-tests:
     needs: frontend-build
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        testFile:
+          - src/App.test.tsx
+          - src/components/SearchBar/SearchBar.test.tsx
+
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -92,4 +101,4 @@ jobs:
         working-directory: frontend
         run: |
           npm ci
-          CI=true npm test -- --watchAll=false
+          CI=true npm test -- --watchAll=false --runTestsByPath "${{ matrix.testFile }}"

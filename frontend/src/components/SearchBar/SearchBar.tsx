@@ -4,8 +4,9 @@
  * Zeigt ein Texteingabefeld mit einem Such-Button.
  * Bei leerem Feld wird `onReset` aufgerufen, um alle Spiele wieder anzuzeigen.
  */
-import React, { useState } from 'react';
-import './SearchBar.css';
+import React, { useState } from "react";
+// @ts-ignore CSS is loaded by the frontend bundler; TypeScript has no CSS module declaration.
+import "./SearchBar.css";
 
 interface Props {
   onSearch: (title: string) => void;
@@ -13,7 +14,7 @@ interface Props {
 }
 
 const SearchBar: React.FC<Props> = ({ onSearch, onReset }) => {
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,7 +27,7 @@ const SearchBar: React.FC<Props> = ({ onSearch, onReset }) => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setValue(e.target.value);
-    if (e.target.value === '') {
+    if (e.target.value === "") {
       onReset();
     }
   };
@@ -34,9 +35,19 @@ const SearchBar: React.FC<Props> = ({ onSearch, onReset }) => {
   return (
     <form className="search-bar" onSubmit={handleSubmit}>
       <div className="search-bar__input-wrapper">
-        <svg className="search-bar__icon" width="16" height="16" viewBox="0 0 24 24"
-          fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        <svg
+          className="search-bar__icon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
         <input
           type="text"
@@ -47,9 +58,17 @@ const SearchBar: React.FC<Props> = ({ onSearch, onReset }) => {
         />
       </div>
       <button type="submit" className="search-bar__button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          <polyline points="9 18 15 12 9 6"/>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <polyline points="9 18 15 12 9 6" />
         </svg>
         Search
       </button>

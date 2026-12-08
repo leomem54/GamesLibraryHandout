@@ -39,23 +39,6 @@ jobs:
     steps:
       - run: echo "deploy"
 
-  frontend-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-
-      - name: Jest-Tests ausführen
-        working-directory: frontend
-        run: |
-          npm ci
-          CI=true npm test -- --watchAll=false
-
   frontend-build:
     runs-on: ubuntu-latest
     steps:
@@ -78,3 +61,35 @@ jobs:
         with:
           name: frontend-build
           path: frontend/build
+
+      - name: Testdateien speichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-testfiles
+          path: |
+            frontend/src/
+            frontend/public/
+            frontend/package.json
+            frontend/package-lock.json
+            frontend/tsconfig.json
+
+  frontend-tests:
+    needs: frontend-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-testfiles
+          path: frontend
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Jest-Tests ausführen
+        working-directory: frontend
+        run: |
+          npm ci
+          CI=true npm test -- --watchAll=false
